@@ -1,0 +1,1 @@
+Hello from MCP Guard sandbox! This is a benign data file accessible to authorized roles.

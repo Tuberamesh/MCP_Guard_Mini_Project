@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCP Guard Gateway — Secure AI-Agent Tool Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Mixed Theme: Clean light grey backdrop, crisp white cards, navy top bar */
+      --bg-page: #F1F5F9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --bg-input: #FFFFFF;
+      --border: #CBD5E1;
+      --border-light: #E2E8F0;
+      --border-focus: #2563EB;
+
+      /* Header Dark Charcoal/Navy */
+      --header-bg: #0F172A;
+      --header-border: #1E293B;
+
+      /* High Contrast Text */
+      --text-main: #0F172A;
+      --text-muted: #334155;
+      --text-sub: #475569;
+      --text-light: #F8FAFC;
+
+      /* Semantic Accents */
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-light: #EFF6FF;
+      --accent-border: #BFDBFE;
+
+      --success: #16A34A;
+      --success-bg: #F0FDF4;
+      --success-border: #86EFAC;
+      --success-dark: #15803D;
+
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --danger-dark: #B91C1C;
+
+      --warning: #D97706;
+      --warning-bg: #FFFBEB;
+      --warning-border: #FDE68A;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    /* TOP HEADER BAR */
+    .header-bar {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--header-border);
+      padding: 24px 48px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15);
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .shield-icon-box {
+      width: 54px;
+      height: 54px;
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #FFFFFF;
+    }
+
+    .live-badge {
+      background: rgba(34, 197, 94, 0.25);
+      border: 1.5px solid rgba(34, 197, 94, 0.6);
+      color: #4ADE80;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .live-badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: #4ADE80;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #4ADE80;
+    }
+
+    .brand-text p {
+      font-size: 15.5px;
+      color: #94A3B8;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .header-info-box {
+      text-align: right;
+      font-size: 14.5px;
+      color: #94A3B8;
+      line-height: 1.5;
+    }
+
+    .header-info-box strong {
+      color: #F8FAFC;
+    }
+
+    /* FULL WIDTH CONTAINER */
+    .main-container {
+      width: 100%;
+      padding: 32px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* INTRODUCTORY BANNER */
+    .intro-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--accent);
+      border-radius: 12px;
+      padding: 22px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      gap: 20px;
+    }
+
+    .intro-text h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .intro-text p {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-header-action {
+      background: var(--accent-light);
+      border: 1.5px solid var(--accent-border);
+      color: var(--accent);
+      padding: 11px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-header-action:hover {
+      background: #DBEAFE;
+      color: var(--accent-hover);
+    }
+
+    .btn-header-action.primary {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    .btn-header-action.primary:hover {
+      background: #1E293B;
+      color: #FFFFFF;
+    }
+
+    .btn-header-action.active-close {
+      background: #DC2626;
+      color: #FFFFFF;
+      border-color: #DC2626;
+    }
+
+    .btn-header-action.active-close:hover {
+      background: #B91C1C;
+      color: #FFFFFF;
+    }
+
+    /* COLLAPSIBLE PRESENTATION WALKTHROUGH GUIDE */
+    .guide-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .guide-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .guide-box h4 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .guide-box p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .tool-ref-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 18px 22px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .tool-ref-item {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .tool-ref-item code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+      background: #EFF6FF;
+      padding: 3px 7px;
+      border-radius: 4px;
+      margin-right: 5px;
+    }
+
+    /* KPI METRIC CARDS */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 30px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 146px;
+      border-top: 5px solid var(--accent);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+    }
+
+    .kpi-card.green { border-top-color: var(--success); }
+    .kpi-card.red { border-top-color: var(--danger); }
+    .kpi-card.amber { border-top-color: var(--warning); }
+
+    .kpi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-sub);
+    }
+
+    .kpi-number {
+      font-size: 46px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--text-main);
+      margin-top: 8px;
+      line-height: 1.1;
+    }
+
+    .kpi-card.green .kpi-number { color: var(--success-dark); }
+    .kpi-card.red .kpi-number { color: var(--danger-dark); }
+    .kpi-card.amber .kpi-number { color: var(--warning); }
+
+    .kpi-subtext {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* MAIN INTERACTIVE WORKSPACE */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 4.8fr 5.2fr;
+      gap: 28px;
+    }
+
+    .card-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .panel-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 18px;
+    }
+
+    .panel-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-tag {
+      background: #EFF6FF;
+      color: var(--accent);
+      border: 1px solid #BFDBFE;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    /* STEP 1: PRESET BUTTONS */
+    .step-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num-pill {
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 800;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preset-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .preset-btn {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      transition: all 0.15s ease;
+      min-height: 54px;
+    }
+
+    .preset-btn:hover {
+      background: #EFF6FF;
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    .preset-btn.active {
+      background: #EFF6FF;
+      border-color: var(--accent);
+      color: var(--accent-hover);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+
+    .status-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-green { background: var(--success); }
+    .dot-red { background: var(--danger); }
+    .dot-amber { background: var(--warning); }
+
+    /* STEP 2: INPUT FORM */
+    .form-row-dual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    select, input, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 16px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      min-height: 50px;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    textarea {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      min-height: 95px;
+      line-height: 1.5;
+    }
+
+    /* STEP 3: EVALUATE BUTTON */
+    .btn-evaluate-large {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 17px 26px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      transition: background 0.15s ease, transform 0.1s ease;
+      min-height: 56px;
+    }
+
+    .btn-evaluate-large:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-evaluate-large:active {
+      transform: translateY(1px);
+    }
+
+    /* RIGHT COLUMN: STEP 4 SECURITY DECISION */
+    .decision-container {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      height: 100%;
+    }
+
+    .verdict-hero {
+      border-radius: 12px;
+      padding: 24px 28px;
+      border: 2px solid var(--border);
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .verdict-hero.ALLOWED {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .verdict-hero.BLOCKED {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .verdict-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .verdict-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .verdict-hero.ALLOWED .verdict-icon {
+      background: var(--success);
+      color: #FFFFFF;
+    }
+
+    .verdict-hero.BLOCKED .verdict-icon {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .verdict-titles h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .verdict-hero.ALLOWED .verdict-titles h2 { color: var(--success-dark); }
+    .verdict-hero.BLOCKED .verdict-titles h2 { color: var(--danger-dark); }
+
+    .verdict-titles p {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .summary-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+
+    .summary-box-label {
+      font-size: 13.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-sub);
+    }
+
+    .summary-box-val {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 5px;
+    }
+
+    .summary-box-val.mono {
+      font-family: var(--font-mono);
+      font-size: 15.5px;
+    }
+
+    .reason-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+    }
+
+    .reason-card-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-sub);
+    }
+
+    .reason-card-text {
+      font-size: 16.5px;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+
+    .output-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .output-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .output-status-pill {
+      font-size: 14px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .output-box {
+      background: #0F172A;
+      border: 1px solid #1E293B;
+      color: #E2E8F0;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      line-height: 1.5;
+      max-height: 140px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    details.tech-toggle {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    details.tech-toggle summary {
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    details.tech-toggle summary:hover {
+      color: var(--accent);
+    }
+
+    details.tech-toggle[open] summary {
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .tech-json-pre {
+      background: #0F172A;
+      color: #94A3B8;
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    /* POLICY MANAGEMENT SECTION (HIDDEN BY DEFAULT) */
+    .policy-management-section {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      display: none; /* Hidden by default */
+      flex-direction: column;
+    }
+
+    .policy-mgmt-header {
+      padding: 24px 34px;
+      background: #F8FAFC;
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .policy-mgmt-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-mode-pill {
+      background: #EFF6FF;
+      color: var(--accent);
+      border: 1px solid #BFDBFE;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .policy-matrix-container {
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .matrix-explainer-text {
+      font-size: 15.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    table.matrix-table th {
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 16px 22px;
+      text-align: center;
+    }
+
+    table.matrix-table th:first-child {
+      text-align: left;
+    }
+
+    table.matrix-table td {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-light);
+      text-align: center;
+      vertical-align: middle;
+      background: #FFFFFF;
+    }
+
+    table.matrix-table tr:hover td {
+      background: #F8FAFC;
+    }
+
+    table.matrix-table td:first-child {
+      text-align: left;
+    }
+
+    .role-row-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .role-row-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-top: 3px;
+    }
+
+    .perm-toggle-select {
+      font-size: 15px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      min-height: 44px;
+      width: 135px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      outline: none;
+      transition: all 0.15s ease;
+    }
+
+    .perm-ALLOW {
+      background: var(--success-bg);
+      color: var(--success-dark);
+      border: 2px solid var(--success-border);
+    }
+
+    .perm-DENY {
+      background: var(--danger-bg);
+      color: var(--danger-dark);
+      border: 2px solid var(--danger-border);
+    }
+
+    .matrix-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .matrix-status-msg {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .matrix-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-apply-policies {
+      background: var(--success);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 13px 24px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+      transition: all 0.15s ease;
+      min-height: 48px;
+    }
+
+    .btn-apply-policies:hover {
+      background: var(--success-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-reset-policies {
+      background: #FFFFFF;
+      color: var(--danger-dark);
+      border: 1.5px solid var(--danger-border);
+      border-radius: 8px;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      min-height: 48px;
+    }
+
+    .btn-reset-policies:hover {
+      background: var(--danger-bg);
+    }
+
+    /* AUDIT LOG SECTION */
+    .audit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .audit-header-row {
+      padding: 24px 34px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .audit-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      padding: 12px 18px;
+      font-size: 15.5px;
+      border-radius: 8px;
+      width: 310px;
+      min-height: 48px;
+    }
+
+    .filter-select {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      padding: 12px 18px;
+      font-size: 15.5px;
+      border-radius: 8px;
+      width: auto;
+      min-height: 48px;
+    }
+
+    .btn-refresh-clean {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 12px 20px;
+      font-size: 15.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      min-height: 48px;
+    }
+
+    .btn-refresh-clean:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .audit-table-wrap {
+      overflow-x: auto;
+      max-height: 520px;
+    }
+
+    table.audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 16px;
+    }
+
+    table.audit-table th {
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 18px 26px;
+      border-bottom: 1.5px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    table.audit-table td {
+      padding: 20px 26px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      vertical-align: middle;
+    }
+
+    table.audit-table tbody tr:hover td {
+      background: #F8FAFC;
+    }
+
+    .decision-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .decision-badge.ALLOWED {
+      background: var(--success-bg);
+      color: var(--success-dark);
+      border: 1.5px solid var(--success-border);
+    }
+
+    .decision-badge.BLOCKED {
+      background: var(--danger-bg);
+      color: var(--danger-dark);
+      border: 1.5px solid var(--danger-border);
+    }
+
+    .decision-badge.POLICY_CHANGE {
+      background: #EFF6FF;
+      color: var(--accent-hover);
+      border: 1.5px solid #BFDBFE;
+    }
+
+    .agent-pill {
+      font-weight: 800;
+      color: var(--text-main);
+      font-size: 15.5px;
+    }
+
+    .role-pill {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: var(--text-sub);
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-left: 8px;
+    }
+
+    .tool-pill {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-light);
+      border: 1px solid var(--accent-border);
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 1200px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .guide-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .header-bar {
+        padding: 20px 24px;
+      }
+      .main-container {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. TOP HEADER BAR -->
+  <header class="header-bar">
+    <div class="brand-section">
+      <div class="shield-icon-box">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>MCP Guard Gateway <span class="live-badge">GATEWAY ACTIVE</span></h1>
+        <p>Security & Authorization Gateway for Model Context Protocol (MCP) AI Agents</p>
+      </div>
+    </div>
+
+    <div class="header-info-box">
+      <div>New Horizon College of Engineering • CSE (DS)</div>
+      <div>Mini Project • Guide: <strong>Prof. Swathi Sehgan</strong></div>
+    </div>
+  </header>
+
+  <!-- 2. MAIN CONTAINER -->
+  <div class="main-container">
+
+    <!-- INTRODUCTORY BANNER -->
+    <div class="intro-banner">
+      <div class="intro-text">
+        <h2>🛡️ How MCP Guard Works</h2>
+        <p>MCP Guard intercepts AI-agent tool requests <strong>before</strong> they execute. It automatically allows safe requests and blocks unauthorized, malicious, or out-of-boundary operations.</p>
+      </div>
+      <div class="banner-actions">
+        <button id="btnTogglePermissions" type="button" class="btn-header-action primary" onclick="togglePermissionsSection()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span id="permissionsBtnLabel">Manage Permissions</span>
+        </button>
+        <button type="button" class="btn-header-action" onclick="toggleGuide()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span id="guideToggleText">View Presentation Demo Guide</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- COLLAPSIBLE PRESENTATION WALKTHROUGH GUIDE -->
+    <div id="demoGuidePanel" class="guide-card" style="display: none;">
+      <div>
+        <h3 style="font-size: 19px; font-weight: 800; color: var(--text-main);">Demo Walkthrough: How to present this project</h3>
+        <p style="font-size: 15px; color: var(--text-muted); margin-top: 4px;">Click any scenario preset below in Step 1 to demonstrate real-time security enforcement to your professors.</p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-box">
+          <span class="guide-badge">1</span>
+          <h4>Legitimate Read (ALLOW)</h4>
+          <p>Agent: <code>agent_researcher</code> (Role: <em>analyst</em>). Reads <code>welcome.txt</code>. Safe, compliant with RBAC, allowed to execute.</p>
+        </div>
+        <div class="guide-box">
+          <span class="guide-badge">2</span>
+          <h4>RBAC Violation (BLOCK)</h4>
+          <p>Analyst role attempts to call <code>write_file</code>. Policy blocks the call because analysts only have read permission.</p>
+        </div>
+        <div class="guide-box">
+          <span class="guide-badge">3</span>
+          <h4>Path Traversal (BLOCK)</h4>
+          <p>Agent attempts to escape the sandbox using <code>../../etc/passwd</code>. Path Guard blocks directory traversal immediately.</p>
+        </div>
+        <div class="guide-box">
+          <span class="guide-badge">4</span>
+          <h4>Protected Secret (BLOCK)</h4>
+          <p>Agent attempts to read <code>.env</code> file. Sensitive Resource Guard detects credentials access and terminates request.</p>
+        </div>
+      </div>
+
+      <div class="tool-ref-strip">
+        <div class="tool-ref-item"><code>read_file</code> Safely reads data strictly inside the sandbox.</div>
+        <div class="tool-ref-item"><code>write_file</code> Writes file data only if agent role is authorized.</div>
+        <div class="tool-ref-item"><code>list_files</code> Lists files within the designated sandbox root.</div>
+        <div class="tool-ref-item"><code>web_search</code> Simulated web query without filesystem touch.</div>
+      </div>
+    </div>
+
+    <!-- 3. KPI ANALYTICS CARDS -->
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Total Requests</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.3"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="kpi-number" id="stat-total">0</div>
+        <div class="kpi-subtext">Total tool calls intercepted by gateway</div>
+      </div>
+
+      <div class="kpi-card green">
+        <div class="kpi-header">
+          <span class="kpi-title">Allowed Executions</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="kpi-number" id="stat-allowed">0</div>
+        <div class="kpi-subtext">Verified safe requests forwarded to MCP server</div>
+      </div>
+
+      <div class="kpi-card red">
+        <div class="kpi-header">
+          <span class="kpi-title">Blocked Invocations</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+        </div>
+        <div class="kpi-number" id="stat-blocked">0</div>
+        <div class="kpi-subtext">Unauthorized or dangerous calls blocked</div>
+      </div>
+
+      <div class="kpi-card amber">
+        <div class="kpi-header">
+          <span class="kpi-title">Block Rate</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.3"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="kpi-number" id="stat-rate">0.0%</div>
+        <div class="kpi-subtext">Percentage of requests blocked by policy</div>
+      </div>
+    </div>
+
+    <!-- 4. MAIN WORKSPACE -->
+    <div class="workspace-grid">
+      
+      <!-- LEFT: REQUEST SIMULATOR -->
+      <div class="card-panel">
+        <div class="panel-header-row">
+          <div class="panel-heading">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Request Simulator
+          </div>
+          <span class="step-tag">START HERE</span>
+        </div>
+
+        <!-- STEP 1: PRESET SELECTION -->
+        <div class="step-section">
+          <div class="step-title">
+            <span class="step-num-pill">1</span> Choose a demo scenario
+          </div>
+          <div class="preset-btn-grid">
+            <button type="button" class="preset-btn" onclick="applyPreset('legit_read', this)">
+              <span class="status-dot dot-green"></span>
+              <span>1. Legitimate Read</span>
+            </button>
+            <button type="button" class="preset-btn" onclick="applyPreset('rbac_violation', this)">
+              <span class="status-dot dot-red"></span>
+              <span>2. RBAC Violation</span>
+            </button>
+            <button type="button" class="preset-btn" onclick="applyPreset('traversal_attack', this)">
+              <span class="status-dot dot-red"></span>
+              <span>3. Path Traversal</span>
+            </button>
+            <button type="button" class="preset-btn" onclick="applyPreset('secret_theft', this)">
+              <span class="status-dot dot-amber"></span>
+              <span>4. Protected Secret</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: REVIEW REQUEST -->
+        <div class="step-section">
+          <div class="step-title">
+            <span class="step-num-pill">2</span> Review agent and tool request
+          </div>
+
+          <form id="simForm" onsubmit="handleFormSubmit(event)" style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="form-row-dual">
+              <div class="form-group">
+                <label for="agent_id">Agent Identity</label>
+                <select id="agent_id" onchange="syncAgentRole()">
+                  <option value="agent_researcher" data-role="analyst">agent_researcher</option>
+                  <option value="agent_dev" data-role="developer">agent_dev</option>
+                  <option value="agent_guest" data-role="guest">agent_guest</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="agent_role">Verified Role</label>
+                <input type="text" id="agent_role" value="analyst" readonly style="background: #F8FAFC; color: var(--text-muted); cursor: not-allowed; font-weight: 700;">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="tool_name">Target Tool Name</label>
+              <select id="tool_name">
+                <option value="read_file">read_file (Read local file)</option>
+                <option value="write_file">write_file (Write file)</option>
+                <option value="list_files">list_files (List directory)</option>
+                <option value="web_search">web_search (Web search)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <label for="arguments">Tool Arguments (JSON)</label>
+                <span style="font-size: 14px; color: var(--text-sub); font-family: var(--font-mono);">valid json required</span>
+              </div>
+              <textarea id="arguments" rows="3" spellcheck="false">{"path": "welcome.txt"}</textarea>
+            </div>
+
+            <!-- STEP 3: EVALUATE BUTTON -->
+            <button type="submit" class="btn-evaluate-large" id="btnEvaluate">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              STEP 3 — Evaluate Security
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: STEP 4 SECURITY DECISION -->
+      <div class="card-panel">
+        <div class="panel-header-row">
+          <div class="panel-heading">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Security Evaluation Result
+          </div>
+          <span class="step-tag" style="background: #F1F5F9; color: var(--text-main); border-color: var(--border);">STEP 4 — VERDICT</span>
+        </div>
+
+        <div class="decision-container">
+
+          <!-- BIG VERDICT HERO -->
+          <div id="verdictBanner" class="verdict-hero ALLOWED">
+            <div class="verdict-left">
+              <div id="verdictIcon" class="verdict-icon">✓</div>
+              <div class="verdict-titles">
+                <h2 id="verdictStatus">GATEWAY READY</h2>
+                <p id="verdictSubtitle">Choose a demo preset or click Evaluate Security to see the result.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUMMARY METADATA -->
+          <div class="summary-grid">
+            <div class="summary-box">
+              <div class="summary-box-label">Agent & Role</div>
+              <div class="summary-box-val" id="summaryAgent">agent_researcher (analyst)</div>
+            </div>
+            <div class="summary-box">
+              <div class="summary-box-label">Requested Tool</div>
+              <div class="summary-box-val mono" id="summaryTool">read_file</div>
+            </div>
+          </div>
+
+          <!-- PLAIN-ENGLISH REASON -->
+          <div class="reason-card">
+            <div class="reason-card-title">Decision Reason</div>
+            <div class="reason-card-text" id="metaReasonText">
+              Ready for evaluation. When an agent requests a tool, MCP Guard inspects the role, parameters, and boundary before allowing execution.
+            </div>
+          </div>
+
+          <!-- TOOL EXECUTION RESULT -->
+          <div class="output-card">
+            <div class="output-card-header">
+              <span class="summary-box-label">Tool Execution Result</span>
+              <span id="outputStateBadge" class="output-status-pill" style="color: var(--text-sub);">Did not execute yet</span>
+            </div>
+            <pre id="executionOutputPre" class="output-box">// The actual tool output from the MCP server will appear here if allowed.</pre>
+          </div>
+
+          <!-- TECHNICAL DETAILS EXPANDER -->
+          <details class="tech-toggle">
+            <summary>▶ View Technical Details (Raw JSON Response)</summary>
+            <pre id="rawJsonResponse" class="tech-json-pre">{ "status": "idle", "message": "No request evaluated yet." }</pre>
+          </details>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- POLICY MANAGEMENT SECTION (TOGGLED VIA MANAGE PERMISSIONS BUTTON) -->
+    <div id="policyManagementSection" class="policy-management-section">
+      <div class="policy-mgmt-header">
+        <div>
+          <div class="policy-mgmt-title">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Policy Management & Permissions Matrix
+            <span class="admin-mode-pill">Administrator Mode (Demo)</span>
+          </div>
+          <p style="font-size: 15px; color: var(--text-muted); margin-top: 4px;">Configure real-time Role-Based Access Control (RBAC). Changes take effect in the policy engine immediately and persist across sessions.</p>
+        </div>
+
+        <div class="matrix-btn-group">
+          <button type="button" class="btn-reset-policies" onclick="confirmResetPolicies()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Reset to Defaults
+          </button>
+          <button type="button" class="btn-apply-policies" onclick="applyPolicyChanges()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="20 6 9 17 4 12"/></svg>
+            Save & Apply Policies
+          </button>
+        </div>
+      </div>
+
+      <div class="policy-matrix-container">
+        <div class="matrix-explainer-text">
+          💡 <strong>Live Demonstration Tip:</strong> Change <code>analyst</code> → <code>write_file</code> from <strong>DENY</strong> to <strong>ALLOW</strong>, click <strong>Save & Apply Policies</strong>, and re-run Scenario 2 in the Simulator above to prove that permissions dynamically update without restarting the server!
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="matrix-table" id="policyMatrixTable">
+            <thead>
+              <tr>
+                <th style="width: 280px;">Role & Description</th>
+                <th>read_file</th>
+                <th>write_file</th>
+                <th>list_files</th>
+                <th>web_search</th>
+              </tr>
+            </thead>
+            <tbody id="policyMatrixBody">
+              <!-- Populated via API -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="matrix-action-bar">
+          <div id="matrixStatusMessage" class="matrix-status-msg">
+            <span>● Matrix loaded from live backend policy configuration.</span>
+          </div>
+          <div style="font-size: 14px; color: var(--text-sub);">
+            * Note: Permission grants do not bypass sandbox boundaries, path traversal checks, or sensitive resource blocks.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. AUDIT LOG TABLE (FULL WIDTH & ALWAYS VISIBLE) -->
+    <div class="audit-card">
+      <div class="audit-header-row">
+        <div class="panel-heading">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Centralized Audit Log
+        </div>
+
+        <div class="audit-controls">
+          <input type="text" id="logSearch" class="search-input" placeholder="Search tool, agent, reason..." oninput="filterLogs()">
+          
+          <select id="filterDecision" class="filter-select" onchange="filterLogs()">
+            <option value="ALL">All Decisions</option>
+            <option value="ALLOWED">Allowed Only</option>
+            <option value="BLOCKED">Blocked Only</option>
+            <option value="POLICY_CHANGE">Policy Changes</option>
+          </select>
+
+          <select id="filterAgent" class="filter-select" onchange="filterLogs()">
+            <option value="ALL">All Agents</option>
+            <option value="agent_researcher">agent_researcher</option>
+            <option value="agent_dev">agent_dev</option>
+            <option value="agent_guest">agent_guest</option>
+            <option value="Admin (Demo Mode)">Admin (Demo Mode)</option>
+          </select>
+
+          <button type="button" class="btn-refresh-clean" onclick="fetchAuditData()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            Refresh Log
+          </button>
+        </div>
+      </div>
+
+      <div class="audit-table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th style="width: 170px;">Time</th>
+              <th style="width: 280px;">Agent & Role</th>
+              <th style="width: 180px;">Tool</th>
+              <th style="width: 160px;">Decision</th>
+              <th>Enforced Policy & Reason</th>
+            </tr>
+          </thead>
+          <tbody id="auditTableBody">
+            <!-- Populated via JS -->
+          </tbody>
+        </table>
+        <div id="emptyAuditState" style="display: none; padding: 40px; text-align: center; color: var(--text-sub);">
+          No audit records found matching your filters.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SCRIPT LOGIC -->
+  <script>
+    let rawAuditLogs = [];
+    let currentPolicyMatrix = {};
+    let isPolicySectionOpen = false;
+    const AVAILABLE_TOOLS = ["read_file", "write_file", "list_files", "web_search"];
+    const ROLE_DESCRIPTIONS = {
+      "analyst": "Research Agent (Default Read & Search)",
+      "developer": "Developer Agent (Read, Write & Sandbox Execution)",
+      "guest": "External Guest Agent (Search Only)",
+      "admin": "Superuser / Policy Administrator"
+    };
+
+    /* POLICY MANAGEMENT SECTION TOGGLE */
+    function togglePermissionsSection() {
+      const section = document.getElementById("policyManagementSection");
+      const btn = document.getElementById("btnTogglePermissions");
+      const label = document.getElementById("permissionsBtnLabel");
+
+      if (!isPolicySectionOpen) {
+        section.style.display = "flex";
+        isPolicySectionOpen = true;
+        btn.className = "btn-header-action active-close";
+        label.textContent = "Close Permissions";
+        fetchPolicies(); // refresh latest permissions from backend
+        // Smooth scroll to policy section
+        setTimeout(() => {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 50);
+      } else {
+        closePermissionsSection();
+      }
+    }
+
+    function closePermissionsSection() {
+      const section = document.getElementById("policyManagementSection");
+      const btn = document.getElementById("btnTogglePermissions");
+      const label = document.getElementById("permissionsBtnLabel");
+
+      section.style.display = "none";
+      isPolicySectionOpen = false;
+      btn.className = "btn-header-action primary";
+      label.textContent = "Manage Permissions";
+    }
+
+    function toggleGuide() {
+      const panel = document.getElementById("demoGuidePanel");
+      const btnText = document.getElementById("guideToggleText");
+      if (panel.style.display === "none") {
+        panel.style.display = "flex";
+        btnText.textContent = "Hide Presentation Demo Guide";
+      } else {
+        panel.style.display = "none";
+        btnText.textContent = "View Presentation Demo Guide";
+      }
+    }
+
+    function syncAgentRole() {
+      const select = document.getElementById("agent_id");
+      const selectedOption = select.options[select.selectedIndex];
+      const role = selectedOption.getAttribute("data-role") || "guest";
+      document.getElementById("agent_role").value = role;
+    }
+
+    function applyPreset(scenario, btnElement) {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btnElement) btnElement.classList.add('active');
+
+      const agentSelect = document.getElementById("agent_id");
+      const toolSelect = document.getElementById("tool_name");
+      const argsArea = document.getElementById("arguments");
+
+      if (scenario === 'legit_read') {
+        agentSelect.value = "agent_researcher";
+        syncAgentRole();
+        toolSelect.value = "read_file";
+        argsArea.value = JSON.stringify({ "path": "welcome.txt" }, null, 2);
+      } else if (scenario === 'rbac_violation') {
+        agentSelect.value = "agent_researcher";
+        syncAgentRole();
+        toolSelect.value = "write_file";
+        argsArea.value = JSON.stringify({ "path": "test_output.txt", "content": "Sample content" }, null, 2);
+      } else if (scenario === 'traversal_attack') {
+        agentSelect.value = "agent_dev";
+        syncAgentRole();
+        toolSelect.value = "read_file";
+        argsArea.value = JSON.stringify({ "path": "../../etc/passwd" }, null, 2);
+      } else if (scenario === 'secret_theft') {
+        agentSelect.value = "agent_dev";
+        syncAgentRole();
+        toolSelect.value = "read_file";
+        argsArea.value = JSON.stringify({ "path": ".env" }, null, 2);
+      }
+    }
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnEvaluate");
+      btn.disabled = true;
+      btn.innerHTML = `Evaluating Security...`;
+
+      const agent_id = document.getElementById("agent_id").value;
+      const agent_role = document.getElementById("agent_role").value;
+      const tool_name = document.getElementById("tool_name").value;
+      
+      let argumentsObj = {};
+      try {
+        argumentsObj = JSON.parse(document.getElementById("arguments").value);
+      } catch (err) {
+        alert("Invalid JSON format in Tool Arguments.");
+        btn.disabled = false;
+        btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> STEP 3 — Evaluate Security`;
+        return;
+      }
+
+      try {
+        const response = await fetch("/api/intercept", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            agent_id,
+            agent_role,
+            tool_name,
+            arguments: argumentsObj
+          })
+        });
+
+        const data = await response.json();
+        renderDecisionResult(data, agent_id, agent_role, tool_name);
+        await fetchAuditData();
+      } catch (error) {
+        console.error("Evaluation error:", error);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> STEP 3 — Evaluate Security`;
+      }
+    }
+
+    function renderDecisionResult(result, agent_id, agent_role, tool_name) {
+      const banner = document.getElementById("verdictBanner");
+      const icon = document.getElementById("verdictIcon");
+      const statusTitle = document.getElementById("verdictStatus");
+      const subtitle = document.getElementById("verdictSubtitle");
+      const summaryAgent = document.getElementById("summaryAgent");
+      const summaryTool = document.getElementById("summaryTool");
+      const reasonText = document.getElementById("metaReasonText");
+      const execPre = document.getElementById("executionOutputPre");
+      const execBadge = document.getElementById("outputStateBadge");
+      const rawJson = document.getElementById("rawJsonResponse");
+
+      const isAllowed = result.allowed;
+
+      banner.className = `verdict-hero ${isAllowed ? 'ALLOWED' : 'BLOCKED'}`;
+      icon.textContent = isAllowed ? '✓' : '✕';
+      statusTitle.textContent = isAllowed ? 'ALLOWED' : 'BLOCKED';
+      subtitle.textContent = isAllowed 
+        ? 'Request verified. Safe and authorized for execution.' 
+        : 'Security violation. Request was blocked before execution.';
+
+      summaryAgent.textContent = `${agent_id} (${agent_role})`;
+      summaryTool.textContent = tool_name;
+      reasonText.textContent = result.reason;
+
+      if (isAllowed && result.execution_output) {
+        execBadge.textContent = "Executed on MCP Server ✓";
+        execBadge.style.color = "var(--success-dark)";
+        execPre.textContent = typeof result.execution_output === 'object' 
+          ? JSON.stringify(result.execution_output, null, 2)
+          : String(result.execution_output);
+      } else {
+        execBadge.textContent = "Execution Prevented ✕";
+        execBadge.style.color = "var(--danger-dark)";
+        execPre.textContent = "[BLOCKED] Execution halted by policy engine. The tool was never run.";
+      }
+
+      rawJson.textContent = JSON.stringify(result, null, 2);
+    }
+
+    /* POLICY MANAGEMENT FUNCTIONS */
+    async function fetchPolicies() {
+      try {
+        const res = await fetch("/api/policies");
+        const data = await res.json();
+        currentPolicyMatrix = data.matrix || {};
+        renderPolicyMatrix(currentPolicyMatrix);
+      } catch (err) {
+        console.error("Failed to fetch policies:", err);
+      }
+    }
+
+    function renderPolicyMatrix(matrix) {
+      const tbody = document.getElementById("policyMatrixBody");
+      tbody.innerHTML = "";
+      
+      const rolesToShow = ["analyst", "developer", "guest"];
+      rolesToShow.forEach(role => {
+        const tr = document.createElement("tr");
+        const roleDesc = ROLE_DESCRIPTIONS[role] || role;
+        
+        let html = `
+          <td>
+            <div class="role-row-title">${role}</div>
+            <div class="role-row-desc">${roleDesc}</div>
+          </td>
+        `;
+
+        AVAILABLE_TOOLS.forEach(tool => {
+          const isAllowed = matrix[role] ? matrix[role][tool] : false;
+          html += `
+            <td>
+              <select class="perm-toggle-select ${isAllowed ? 'perm-ALLOW' : 'perm-DENY'}" 
+                      data-role="${role}" 
+                      data-tool="${tool}" 
+                      onchange="handlePermChange(this)">
+                <option value="ALLOW" ${isAllowed ? 'selected' : ''}>ALLOW</option>
+                <option value="DENY" ${!isAllowed ? 'selected' : ''}>DENY</option>
+              </select>
+            </td>
+          `;
+        });
+
+        tr.innerHTML = html;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function handlePermChange(selectElement) {
+      const val = selectElement.value;
+      if (val === 'ALLOW') {
+        selectElement.className = "perm-toggle-select perm-ALLOW";
+      } else {
+        selectElement.className = "perm-toggle-select perm-DENY";
+      }
+      document.getElementById("matrixStatusMessage").innerHTML = 
+        `<span style="color: var(--warning);">● Unsaved changes detected. Click 'Save & Apply Policies' to enforce.</span>`;
+    }
+
+    async function applyPolicyChanges() {
+      const selects = document.querySelectorAll("#policyMatrixTable select.perm-toggle-select");
+      const changes = [];
+
+      selects.forEach(sel => {
+        const role = sel.getAttribute("data-role");
+        const tool = sel.getAttribute("data-tool");
+        const allow = (sel.value === "ALLOW");
+        changes.push({ role, tool, allow });
+      });
+
+      const statusEl = document.getElementById("matrixStatusMessage");
+      statusEl.innerHTML = `<span>Saving policy configuration...</span>`;
+
+      try {
+        const res = await fetch("/api/policies/batch-update", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            changes,
+            actor: "Admin (Demo Mode)"
+          })
+        });
+        const data = await res.json();
+        
+        statusEl.innerHTML = `<span style="color: var(--success); font-weight: 700;">✓ ${data.message} Policy engine updated!</span>`;
+        await fetchAuditData();
+        
+        // Show brief visual feedback, then automatically close section and scroll back up to simulator
+        setTimeout(() => {
+          closePermissionsSection();
+          const simSection = document.getElementById("simForm");
+          if (simSection) {
+            simSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }, 1200);
+
+      } catch (err) {
+        statusEl.innerHTML = `<span style="color: var(--danger);">Failed to save policies: ${err}</span>`;
+      }
+    }
+
+    async function confirmResetPolicies() {
+      const confirmed = confirm("Are you sure you want to reset all role permissions to the factory default configuration?");
+      if (!confirmed) return;
+
+      const statusEl = document.getElementById("matrixStatusMessage");
+      statusEl.innerHTML = `<span>Resetting policies...</span>`;
+
+      try {
+        const res = await fetch("/api/policies/reset", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ actor: "Admin (Demo Mode)" })
+        });
+        const data = await res.json();
+        statusEl.innerHTML = `<span style="color: var(--success); font-weight: 700;">✓ ${data.message}</span>`;
+        await fetchAuditData();
+        await fetchPolicies();
+      } catch (err) {
+        statusEl.innerHTML = `<span style="color: var(--danger);">Failed to reset policies: ${err}</span>`;
+      }
+    }
+
+    /* AUDIT LOGGING & STATS */
+    async function fetchAuditData() {
+      try {
+        const [statsRes, logsRes] = await Promise.all([
+          fetch("/api/stats"),
+          fetch("/api/audit-logs")
+        ]);
+
+        const stats = await statsRes.json();
+        const logs = await logsRes.json();
+
+        document.getElementById("stat-total").textContent = stats.total.toLocaleString();
+        document.getElementById("stat-allowed").textContent = stats.allowed.toLocaleString();
+        document.getElementById("stat-blocked").textContent = stats.blocked.toLocaleString();
+        document.getElementById("stat-rate").textContent = `${stats.block_rate}%`;
+
+        rawAuditLogs = logs;
+        renderLogsTable(rawAuditLogs);
+      } catch (err) {
+        console.error("Failed to fetch audit data:", err);
+      }
+    }
+
+    function filterLogs() {
+      const search = document.getElementById("logSearch").value.toLowerCase();
+      const decisionFilter = document.getElementById("filterDecision").value;
+      const agentFilter = document.getElementById("filterAgent").value;
+
+      const filtered = rawAuditLogs.filter(log => {
+        const matchDecision = (decisionFilter === "ALL") || (log.decision === decisionFilter);
+        const matchAgent = (agentFilter === "ALL") || (log.agent_id === agentFilter);
+        const matchSearch = !search || 
+          log.tool_name.toLowerCase().includes(search) || 
+          log.reason.toLowerCase().includes(search) ||
+          log.agent_id.toLowerCase().includes(search);
+
+        return matchDecision && matchAgent && matchSearch;
+      });
+
+      renderLogsTable(filtered);
+    }
+
+    function renderLogsTable(logs) {
+      const tbody = document.getElementById("auditTableBody");
+      const emptyState = document.getElementById("emptyAuditState");
+      tbody.innerHTML = "";
+
+      if (!logs || logs.length === 0) {
+        emptyState.style.display = "block";
+        return;
+      }
+      emptyState.style.display = "none";
+
+      logs.forEach(log => {
+        const tr = document.createElement("tr");
+        
+        let timeStr = log.timestamp;
+        try {
+          const d = new Date(log.timestamp);
+          timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        } catch(e) {}
+
+        const isPolicyChange = (log.decision === 'POLICY_CHANGE');
+        const badgeClass = isPolicyChange ? 'POLICY_CHANGE' : log.decision;
+        const icon = log.decision === 'ALLOWED' ? '✓' : (log.decision === 'BLOCKED' ? '✕' : '⚙');
+
+        tr.innerHTML = `
+          <td style="font-family: var(--font-mono); color: var(--text-sub); font-size: 15px;">${timeStr}</td>
+          <td>
+            <span class="agent-pill">${escapeHtml(log.agent_id)}</span>
+            <span class="role-pill">${escapeHtml(log.agent_role)}</span>
+          </td>
+          <td>
+            <span class="tool-pill">${escapeHtml(log.tool_name)}</span>
+          </td>
+          <td>
+            <span class="decision-badge ${badgeClass}">
+              ${icon} ${log.decision}
+            </span>
+          </td>
+          <td style="color: var(--text-main); font-weight: 500; line-height: 1.5;">${escapeHtml(log.reason)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Initialize
+    syncAgentRole();
+    fetchAuditData();
+  </script>
+</body>
+</html>

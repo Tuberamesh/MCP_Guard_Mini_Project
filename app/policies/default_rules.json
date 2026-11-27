@@ -1,0 +1,26 @@
+{
+  "roles": {
+    "admin": {
+      "allowed_tools": ["*"],
+      "allow_sensitive_resources": true
+    },
+    "developer": {
+      "allowed_tools": ["read_file", "write_file", "list_files", "web_search", "run_sandbox_code"],
+      "allow_sensitive_resources": false
+    },
+    "analyst": {
+      "allowed_tools": ["read_file", "list_files", "web_search"],
+      "allow_sensitive_resources": false
+    },
+    "guest": {
+      "allowed_tools": ["web_search"],
+      "allow_sensitive_resources": false
+    }
+  },
+  "sensitive_keywords": [
+    ".env", "id_rsa", "password", "secret", "shadow", "credentials.json", "/etc/", "token"
+  ],
+  "dangerous_commands": [
+    "rm -rf", "mkfs", "dd", ":(){ :|:& };:", "chmod 777", "shutdown", "reboot"
+  ]
+}
