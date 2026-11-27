@@ -1,0 +1,19 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environment & Dependencies
+.env
+venv/
+env/
+ENV/
+
+# Database & local runtime files
+*.db
+*.sqlite3
+
+# OS metadata
+.DS_Store
+Thumbs.db
